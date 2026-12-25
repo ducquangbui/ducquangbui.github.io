@@ -1,21 +1,7 @@
-# Home pages of coauthors: their names become links on the publications page.
+# Home pages of coauthors. Names listed here become links on the publications
+# page; none are linked at the moment. To link one, replace {} with, for example:
+# "lastname":
+#   - firstname: ["First-Name"]
+#     url: https://example.org/
 # The key is the last name in lower case, without accents.
-"ngo":
-  - firstname: ["Thi-Bao-Trâm"]
-    url: https://tramngo-maths.github.io/
-
-"delourme":
-  - firstname: ["Bérangère"]
-    url: https://www.math.univ-paris13.fr/~delourme/
-
-"halpern":
-  - firstname: ["Laurence"]
-    url: https://www.math.univ-paris13.fr/~halpern/
-
-"japhet":
-  - firstname: ["Caroline"]
-    url: https://www.math.univ-paris13.fr/~japhet/cjaphetmain.htm
-
-"omnes":
-  - firstname: ["Pascal"]
-    url: https://www.researchgate.net/profile/Pascal-Omnes
+{}
