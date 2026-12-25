@@ -68,7 +68,9 @@ layout: default
     {% endif %}
   </header>
 
-  {% include parareal_figure.liquid %}
+  {% if page.show_figure %}
+    {% include parareal_figure.liquid %}
+  {% endif %}
 
   {{ content }}
 </div>

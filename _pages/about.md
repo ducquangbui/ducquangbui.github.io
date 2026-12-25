@@ -5,24 +5,26 @@ permalink: /
 ref: home
 
 # Top of the page
-role: Postdoctoral researcher
-subtitle: LMM, Le Mans University
+role: Welcome!
 lead: |
-  I am currently a postdoc at LMM, Le Mans University, working with Youssef Esstafa, funded by the project Étoiles Montantes en Pays de la Loire.
+  I am currently a postdoc at LMM, Le Mans University, working with M. Youssef Esstafa, funded by the project Étoiles Montantes en Pays de la Loire.
 
-  From Sept. 2023 to June 2025, I was a postdoc at [IDEFIX Team](https://uma.ensta-paris.fr/idefix/), Inria Saclay, working with [Houssem Haddar](https://perso.ensta-paris.fr/~haddar/) and [Lorenzo Audibert](https://uma.ensta-paris.fr/~audibert), as part of the project [AEx OptiGPR3D](https://www.inria.fr/fr/optigpr3d).
+  From Sept. 2023 to June 2025, I was a postdoc at [IDEFIX Team](https://uma.ensta-paris.fr/idefix/), Inria Saclay, working with M. [Houssem Haddar](https://perso.ensta-paris.fr/~haddar/) and M. [Lorenzo Audibert](https://uma.ensta-paris.fr/~audibert), as part of the project [AEx OptiGPR3D](https://www.inria.fr/fr/optigpr3d).
 
-  From Sept. 2021 to Aug. 2023, I was a postdoc at University Paris 13, working with [Bérangère Delourme](https://www.math.univ-paris13.fr/~delourme/) and [Laurence Halpern](https://www.math.univ-paris13.fr/~halpern/), as part of the project [ANR ALLOWAPP](https://anr.fr/Projet-ANR-19-CE46-0013).
+  From Sept. 2021 to Aug. 2023, I was a postdoc at University Paris 13, working with Mme. [Bérangère Delourme](https://www.math.univ-paris13.fr/~delourme/) and Mme. [Laurence Halpern](https://www.math.univ-paris13.fr/~halpern/), as part of the project [ANR ALLOWAPP](https://anr.fr/Projet-ANR-19-CE46-0013).
 
-  I did my PhD at University Paris 13 under the supervision of [Caroline Japhet](https://www.math.univ-paris13.fr/~japhet/cjaphetmain.htm) and [Pascal Omnes](https://www.researchgate.net/profile/Pascal-Omnes), as part of the project [ANR CINE-PARA](https://anr.fr/Projet-ANR-15-CE23-0019).
+  I did my PhD at University Paris 13 under the supervision of Mme. [Caroline Japhet](https://www.math.univ-paris13.fr/~japhet/cjaphetmain.htm) and M. [Pascal Omnes](https://www.researchgate.net/profile/Pascal-Omnes), as part of the project [ANR CINE-PARA](https://anr.fr/Projet-ANR-15-CE23-0019).
 
-  My research area consists of:
+  My research area consists of
 
-  - Domain decomposition methods
-  - Parallel-in-time methods
-  - Data assimilation
-  - Linear sampling method for inverse problems
-  - Estimation methods for fractional time series models
+  - Domain Decomposition methods.
+  - Parallel-in-Time methods.
+  - Data Assimilation.
+  - Linear Sampling method for inverse problems.
+  - Estimation methods for fractional time series models.
+
+# Set to true to show the parareal graph under the text.
+show_figure: false
 
 profile:
   image: portrait.jpg
