@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+{% assign title_key = 'title' | append: t.suffix %}
+{% assign summary_key = 'summary' | append: t.suffix %}
+<div class="post home">
+  <header class="hero">
+    <div class="hero-text">
+      <h1 class="hero-name">
+        {{- site.first_name }}
+        {% if site.middle_name %}<span class="text-nowrap">{{ site.middle_name }}</span>{% endif %}
+        {{ site.last_name -}}
+      </h1>
+      {% if page.role %}
+        <p class="hero-role">{{ page.role }}</p>
+      {% endif %}
+      {% if page.subtitle %}
+        <p class="hero-affiliation">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if page.lead %}
+        <div class="hero-lead">{{ page.lead | markdownify }}</div>
+      {% endif %}
+      {% if page.links %}
+        <ul class="hero-links">
+          {% for link in page.links %}
+            <li>
+              <a
+                {% if link.url contains '://' %}
+                  href="{{ link.url }}" target="_blank" rel="noopener"
+                {% else %}
+                  href="{{ link.url | relative_url }}"
+                {% endif %}
+              >
+                <i class="{{ link.icon }}" aria-hidden="true"></i>
+                <span>{{ link.label }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+
+    {% if page.profile and page.profile.image %}
+      <div class="hero-aside">
+        <div class="hero-portrait">
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {%
+            include figure.liquid
+            loading="eager"
+            path=profile_image_path
+            class="img-fluid"
+            sizes="(min-width: 768px) 300px, 100vw"
+            alt=page.profile.image_alt
+            cache_bust=true
+          %}
+        </div>
+        {% if page.profile.address or page.profile.email %}
+          <address class="hero-address">
+            {% for line in page.profile.address %}
+              <span>{{ line }}</span>
+            {% endfor %}
+            {% if page.profile.email %}
+              <span class="hero-email">{{ page.profile.email }}</span>
+            {% endif %}
+          </address>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+  {% include parareal_figure.liquid %}
+
+  <article>
+    <section class="section research" aria-labelledby="research-heading">
+      <h2 id="research-heading" class="section-title">{{ t.research }}</h2>
+      <div class="section-body">
+        {% for theme in site.data.research %}
+          <div class="theme{% unless theme.id %} is-plain{% endunless %}">
+            <h3 class="theme-title">{{ theme[title_key] | default: theme.title }}</h3>
+            {% if theme.summary %}
+              <p class="theme-summary">{{ theme[summary_key] | default: theme.summary }}</p>
+            {% endif %}
+            {% if theme.id %}
+              <div class="theme-works">
+                {% bibliography --group_by year --group_order descending --template bib_line --query @*[topic={{ theme.id }}]* %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        <p class="section-more">
+          <a href="{{ t.publications_url | relative_url }}">{{ t.all_publications }}</a>
+        </p>
+      </div>
+    </section>
+
+    {{ content }}
+
+  </article>
+</div>

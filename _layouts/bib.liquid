@@ -1,0 +1,248 @@
+---
+---
+{% comment %}
+  One publication. jekyll-scholar renders this for each entry of
+  _bibliography/papers.bib; filtering and the Abstract/BibTeX panels are
+  handled by assets/js/publications.js.
+{% endcomment %}
+{% if entry.school %}
+  {% assign kind = 'thesis' %}
+{% elsif entry.type == 'incollection' or entry.booktitle %}
+  {% assign kind = 'chapter' %}
+{% elsif entry.journal == 'preprint' %}
+  {% assign kind = 'preprint' %}
+{% else %}
+  {% assign kind = 'journal' %}
+{% endif %}
+{% assign slug = entry.key | slugify %}
+{% comment %} Labels in the language of the page; titles and abstracts stay as published. {% endcomment %}
+{% assign lang = page.lang | default: site.lang %}
+{% assign t = site.data.i18n[lang] %}
+{% assign note_key = 'note' | append: t.suffix %}
+
+<article class="pub" id="{{ entry.key }}" data-kind="{{ kind }}" data-topic="{{ entry.topic }}">
+  <h3
+    class="pub-title"
+    {% if lang != 'en' %}
+      lang="en"
+    {% endif %}
+  >
+    {{ entry.title }}
+  </h3>
+
+  <p class="pub-authors">
+    {% assign author_array_size = entry.author_array | size %}
+    {% assign author_array_limit = author_array_size %}
+    {% if site.max_author_limit and author_array_size > site.max_author_limit %}
+      {% assign author_array_limit = site.max_author_limit %}
+    {% endif %}
+
+    {%- for author in entry.author_array limit: author_array_limit -%}
+      {% assign author_is_self = false %}
+      {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+      {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+      {% if site.scholar.last_name contains author_last_name %}
+        {% if site.scholar.first_name contains author.first %}
+          {% assign author_is_self = true %}
+        {% endif %}
+      {%- endif -%}
+      {% assign coauthor_url = null %}
+      {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
+      {% if site.data.coauthors[clean_last_name] %}
+        {%- for coauthor in site.data.coauthors[clean_last_name] -%}
+          {% if coauthor.firstname contains author.first %}
+            {%- assign coauthor_url = coauthor.url -%}
+            {% break %}
+          {%- endif -%}
+        {% endfor %}
+      {%- endif -%}
+
+      {%- if forloop.length > 1 -%}
+        {% if forloop.first == false -%}
+          {%- if forloop.length > 2 -%}
+            {%- unless forloop.last and lang == 'fr' %},{% endunless %}
+          {% elsif forloop.length == 2 %}
+
+          {% endif %}
+        {%- endif %}
+        {%- if forloop.last and author_array_limit == author_array_size %}{{ t.pubs.and }} {% endif -%}
+      {% endif %}
+      {%- if author_is_self -%}
+        <span class="pub-self">
+          {{- author.first }}
+          {{ author_last_html -}}
+        </span>
+      {%- elsif coauthor_url -%}
+        <a href="{{ coauthor_url }}">
+          {{- author.first }}
+          {{ author_last_html -}}
+        </a>
+      {%- else -%}
+        {{- author.first }}
+        {{ author_last_html -}}
+      {%- endif -%}
+    {% endfor %}
+    {%- if author_array_size > author_array_limit -%}
+      {%- for author in entry.author_array offset: author_array_limit -%}
+        , {% if forloop.last %}{{ t.pubs.and }} {% endif %}
+        {{- author.first }}
+        {{ author.last -}}
+      {%- endfor -%}
+    {%- endif -%}
+  </p>
+
+  <p class="pub-venue">
+    {%- case kind -%}
+      {%- when 'journal' -%}
+        <em>{{ entry.journal }}</em>
+        {%- if entry.volume != blank %}
+          {{ entry.volume -}}
+          {%- if entry.number != blank %}({{ entry.number }}){% endif -%}
+        {%- endif -%}
+        {%- if entry.pages != blank %}, {{ entry.pages | replace: '--', '–' }}{% endif -%}
+        {%- if entry.note == 'To appear' -%}, {{ t.pubs.to_appear }}{%- else -%}, {{ entry.year }}{%- endif -%}
+      {%- when 'preprint' -%}
+        {{ t.pubs.preprint }}, {{ entry.year }}
+      {%- when 'chapter' -%}
+        {{ t.pubs.in }}
+        <em>{{ entry.booktitle }}</em>
+        {%- if entry.pages != blank %}, {{ entry.pages | replace: '--', '–' | replace: 'Chapter', t.pubs.chapter_word }}{% endif -%}
+        {%- if entry.publisher != blank %}, {{ entry.publisher }}{% endif -%}
+        , {{ entry.year }}
+      {%- when 'thesis' -%}
+        {{ t.pubs.types[entry.type] | default: entry.type -}}
+        {%- if entry.type == 'PhD thesis' -%}
+          , <em>{{ entry.school }}</em>
+        {%- endif -%}
+        ,
+        {%- if entry.month -%}
+          {%- assign month = entry.month | capitalize -%}
+          {{ ' ' -}}
+          {{- t.pubs.months[entry.month] | default: month }}
+        {%- endif %}
+        {{ entry.year }}
+    {%- endcase -%}
+    {%- if entry.selected == 'true' %}
+      <span class="pub-selected">{{ t.pubs.selected }}</span>
+    {%- endif -%}
+  </p>
+
+  {% if entry.note and entry.note != 'To appear' %}
+    <p class="pub-note">{{ entry[note_key] | default: entry.note | strip }}</p>
+  {% endif %}
+
+  <div class="pub-actions">
+    {% if entry.abstract %}
+      <button type="button" class="pub-toggle" aria-expanded="false" aria-controls="abstract-{{ slug }}">{{ t.pubs.abstract }}</button>
+    {% endif %}
+    {% if entry.doi %}
+      <a href="https://doi.org/{{ entry.doi }}" target="_blank" rel="noopener">DOI</a>
+    {% endif %}
+    {% if entry.arxiv %}
+      <a href="https://arxiv.org/abs/{{ entry.arxiv }}" target="_blank" rel="noopener">arXiv</a>
+    {% endif %}
+    {% if entry.url contains 'hal.science' %}
+      <a href="{{ entry.url }}" target="_blank" rel="noopener">HAL</a>
+    {% elsif entry.url and entry.doi == blank %}
+      <a href="{{ entry.url }}" target="_blank" rel="noopener">{{ t.pubs.publisher }}</a>
+    {% endif %}
+    {% if entry.hal contains '://' %}
+      <a href="{{ entry.hal }}" target="_blank" rel="noopener">HAL</a>
+    {% elsif entry.hal %}
+      <a href="https://hal.science/{{ entry.hal }}" target="_blank" rel="noopener">HAL</a>
+    {% endif %}
+    {% if entry.pdf %}
+      {% if entry.pdf contains '://' %}
+        <a href="{{ entry.pdf }}">PDF</a>
+      {% else %}
+        <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>
+      {% endif %}
+    {% endif %}
+    {% if entry.supp %}
+      {% if entry.supp contains '://' %}
+        <a href="{{ entry.supp }}">{{ t.pubs.supplement }}</a>
+      {% else %}
+        <a href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}">{{ t.pubs.supplement }}</a>
+      {% endif %}
+    {% endif %}
+    {% if entry.html %}
+      {% if entry.html contains '://' %}
+        <a href="{{ entry.html }}">HTML</a>
+      {% else %}
+        <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}">HTML</a>
+      {% endif %}
+    {% endif %}
+    {% if entry.code -%}
+      <a href="{{ entry.code }}">Code</a>
+    {%- endif %}
+    {% if entry.slides %}
+      {% if entry.slides contains '://' %}
+        <a href="{{ entry.slides }}">{{ t.pubs.slides }}</a>
+      {% else %}
+        <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}">{{ t.pubs.slides }}</a>
+      {% endif %}
+    {% endif %}
+    {% if entry.poster %}
+      {% if entry.poster contains '://' %}
+        <a href="{{ entry.poster }}">Poster</a>
+      {% else %}
+        <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}">Poster</a>
+      {% endif %}
+    {% endif %}
+    {% if entry.video -%}
+      <a href="{{ entry.video }}">{{ t.pubs.video }}</a>
+    {%- endif %}
+    {% if entry.blog -%}
+      <a href="{{ entry.blog }}">Blog</a>
+    {%- endif %}
+    {% if entry.website -%}
+      <a href="{{ entry.website }}">{{ t.pubs.website }}</a>
+    {%- endif %}
+    {% if entry.bibtex_show %}
+      <button type="button" class="pub-toggle" aria-expanded="false" aria-controls="bibtex-{{ slug }}">BibTeX</button>
+    {% endif %}
+
+    {% if site.enable_publication_badges.google_scholar and entry.google_scholar_id %}
+      {% assign citation_count = 0 %}
+      {% assign scholar_id_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id %}
+      {% if site.data.citations.papers[scholar_id_key] %}
+        {% assign citation_count = site.data.citations.papers[scholar_id_key].citations %}
+      {% endif %}
+      {% assign citation_number = citation_count | plus: 0 %}
+      <a
+        class="pub-cites"
+        href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ scholar_id_key }}"
+        target="_blank"
+        rel="noopener"
+        title="{{ t.pubs.scholar_title }}"
+      >
+        <i class="ai ai-google-scholar" aria-hidden="true"></i>
+        {% if citation_number > 0 %}{{ t.pubs.cited_by | replace: '%n', citation_number }}{% else %}Google Scholar{% endif %}
+      </a>
+    {% endif %}
+  </div>
+
+  {% if entry.award %}
+    <div class="pub-award">{{ entry.award | markdownify }}</div>
+  {% endif %}
+
+  {% if entry.abstract %}
+    <div class="pub-panel pub-abstract" id="abstract-{{ slug }}" hidden>
+      <p
+        {% if lang != 'en' %}
+          lang="en"
+        {% endif %}
+      >
+        {{ entry.abstract }}
+      </p>
+    </div>
+  {% endif %}
+
+  {% if entry.bibtex_show %}
+    <div class="pub-panel pub-bibtex" id="bibtex-{{ slug }}" hidden>
+      {% highlight bibtex %}
+      {{- entry.bibtex | hideCustomBibtex -}}
+    {% endhighlight %}
+    </div>
+  {% endif %}
+</article>

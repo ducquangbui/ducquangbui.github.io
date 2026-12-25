@@ -1,0 +1,19 @@
+# Research areas shown on the home page and used as topic filters on the
+# publications page. A publication joins an area when its entry in
+# _bibliography/papers.bib has the matching `topic = {...}` field.
+# Areas without an `id` are listed without publications.
+# An optional `summary:` line adds a sentence under the title.
+- id: decomposition
+  title: Domain decomposition methods
+
+- id: parallel
+  title: Parallel-in-time methods
+
+- id: assimilation
+  title: Data assimilation
+
+- id: statistics
+  title: Statistical inference and learning
+  summary: Stochastic processes and long-memory time series, statistical learning.
+
+- title: Linear sampling method for inverse problems

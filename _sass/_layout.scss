@@ -1,0 +1,68 @@
+/******************************************************************************
+ * Page frame
+ ******************************************************************************/
+@use "variables" as v;
+
+:root {
+  // Width of the left column that holds years and section titles.
+  // Note: the production CSS minifier breaks calc()/clamp() that mix var() or
+  // "+", so combined lengths are written out as their own variables.
+  --margin-col: 11rem;
+  --col-gap: 2.5rem;
+  --indent: 13.5rem; // --margin-col + --col-gap
+  --outdent: -13.5rem;
+  --nav-height: 4rem;
+  --nav-offset: 5rem; // room left above an anchor target
+}
+
+body {
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    scroll-margin-top: var(--nav-offset);
+  }
+}
+
+body.fixed-top-nav {
+  padding-top: var(--nav-height);
+}
+
+// Footer stays at the bottom of short pages.
+body.sticky-bottom-footer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 0;
+
+  > [role="main"] {
+    flex: 1 0 auto;
+    width: 100%;
+  }
+}
+
+.container {
+  max-width: v.$max-content-width;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+[role="main"].container {
+  margin-top: 3.5rem !important;
+}
+
+@media (max-width: 767.98px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  [role="main"].container {
+    margin-top: 2rem !important;
+  }
+}
