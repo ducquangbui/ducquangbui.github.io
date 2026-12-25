@@ -3,8 +3,6 @@ layout: default
 ---
 {% assign lang = page.lang | default: site.lang %}
 {% assign t = site.data.i18n[lang] %}
-{% assign title_key = 'title' | append: t.suffix %}
-{% assign summary_key = 'summary' | append: t.suffix %}
 <div class="post home">
   <header class="hero">
     <div class="hero-text">
@@ -72,30 +70,5 @@ layout: default
 
   {% include parareal_figure.liquid %}
 
-  <article>
-    <section class="section research" aria-labelledby="research-heading">
-      <h2 id="research-heading" class="section-title">{{ t.research }}</h2>
-      <div class="section-body">
-        {% for theme in site.data.research %}
-          <div class="theme{% unless theme.id %} is-plain{% endunless %}">
-            <h3 class="theme-title">{{ theme[title_key] | default: theme.title }}</h3>
-            {% if theme.summary %}
-              <p class="theme-summary">{{ theme[summary_key] | default: theme.summary }}</p>
-            {% endif %}
-            {% if theme.id %}
-              <div class="theme-works">
-                {% bibliography --group_by year --group_order descending --template bib_line --query @*[topic={{ theme.id }}]* %}
-              </div>
-            {% endif %}
-          </div>
-        {% endfor %}
-        <p class="section-more">
-          <a href="{{ t.publications_url | relative_url }}">{{ t.all_publications }}</a>
-        </p>
-      </div>
-    </section>
-
-    {{ content }}
-
-  </article>
+  {{ content }}
 </div>

@@ -158,11 +158,20 @@
 }
 
 .hero-lead {
-  max-width: 35rem;
+  max-width: 38rem;
   margin-top: 1.75rem;
 
   p {
+    margin: 0 0 1rem;
+  }
+
+  ul {
     margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
   }
 }
 
