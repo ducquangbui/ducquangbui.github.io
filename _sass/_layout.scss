@@ -33,12 +33,11 @@ body.fixed-top-nav {
   padding-top: var(--nav-height);
 }
 
-// Footer stays at the bottom of short pages.
 body.sticky-bottom-footer {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding-bottom: 0;
+  padding-bottom: 3rem;
 
   > [role="main"] {
     flex: 1 0 auto;
