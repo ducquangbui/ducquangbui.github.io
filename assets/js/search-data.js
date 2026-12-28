@@ -28,14 +28,6 @@ const entries = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-talks",
-          title: "Talks",
-          lang: "en",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/talks/";
-          },
         },{
       id: 'light-theme',
       title: 'Change theme to light',
