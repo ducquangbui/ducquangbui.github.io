@@ -59,7 +59,7 @@ footer_fixed: false
 search_enabled: true
 socials_in_search: true
 posts_in_search: true
-bib_search: true
+bib_search: false # true shows the filters and search box on the publications page
 
 # Dimensions
 max_width: 1000px

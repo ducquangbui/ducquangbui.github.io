@@ -31,6 +31,15 @@
     panel.hidden = !open;
   });
 
+  // Links from the site search point at one entry: highlight it.
+  var target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  if (target && target.classList.contains("pub")) {
+    target.classList.add("is-target");
+    var abstract = target.querySelector('button.pub-toggle[aria-controls^="abstract-"]');
+    if (abstract) abstract.click();
+    target.scrollIntoView({ block: "start" });
+  }
+
   // Filters
   var filters = document.querySelector(".pub-filters");
   if (!filters) return;
@@ -130,13 +139,4 @@
   search.value = state.q;
   filters.hidden = false;
   apply();
-
-  // Links from the home page point at one entry: highlight it.
-  var target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-  if (target && target.classList.contains("pub")) {
-    target.classList.add("is-target");
-    var abstract = target.querySelector('button.pub-toggle[aria-controls^="abstract-"]');
-    if (abstract) abstract.click();
-    target.scrollIntoView({ block: "start" });
-  }
 })();

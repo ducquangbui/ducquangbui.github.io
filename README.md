@@ -26,7 +26,7 @@ The site is then at `https://USERNAME.github.io`. Every later change to `main` i
 | --- | --- |
 | Home page text, CV button | `_pages/about.md` |
 | Publications and preprints | `_bibliography/papers.bib` |
-| Research areas used as filters on the publications page | `_data/research.yml` |
+| Research areas for the publication filters (off; `bib_search` in `_config.yml`) | `_data/research.yml` |
 | Links to coauthors' pages | `_data/coauthors.yml` |
 | Photo | `assets/img/portrait.jpg` |
 | Colours | `_sass/_themes.scss` |

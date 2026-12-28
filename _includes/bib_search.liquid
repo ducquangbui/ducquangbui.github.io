@@ -29,5 +29,6 @@
     </div>
     <p class="pub-status" role="status" data-shown="{{ t.pubs.shown }}" data-none="{{ t.pubs.none }}"></p>
   </div>
-  <script defer src="{{ '/assets/js/publications.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+<!-- Opens the BibTeX panels, and runs the filters when they are shown -->
+<script defer src="{{ '/assets/js/publications.js' | relative_url | bust_file_cache }}"></script>
