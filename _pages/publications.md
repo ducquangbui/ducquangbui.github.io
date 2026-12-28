@@ -13,6 +13,10 @@ nav_order: 2
 
 <div class="publications">
 
-{% bibliography %}
+{% bibliography --query @*[journal!=preprint]* %}
+
+<h2 class="pub-section" id="preprints">Preprints</h2>
+
+{% bibliography --query @*[journal=preprint]* %}
 
 </div>
